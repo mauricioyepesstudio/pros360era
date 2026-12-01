@@ -48,7 +48,7 @@ const sections: readonly LegalSection[] = [
   },
   {
     title: "Pagos",
-    body: <p>Cuando hay una tarifa, se muestra antes de pagar y la procesa Stripe. Si tienes un problema con un cobro, escríbenos.</p>,
+    body: <p>Los cobros de EVOLUSA los recibe {brand.legalName}, la empresa que opera la plataforma. Cuando hay una tarifa, se muestra antes de pagar y la procesa Stripe. Si tienes un problema con un cobro, escríbenos.</p>,
   },
   {
     title: "Privacidad",
@@ -73,7 +73,7 @@ export default function TerminosPage() {
     <LegalDocument
       eyebrow="Legal"
       title="Términos de uso"
-      updated="9 de octubre de 2026"
+      updated="1 de diciembre de 2026"
       intro={<p>Estas son las reglas para usar EVOLUSA, como miembro o como profesional.</p>}
       sections={sections}
     />

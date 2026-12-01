@@ -14,7 +14,8 @@ const email = brand.contact.email;
  * Privacy policy. Describes only what the code does today (Supabase Auth +
  * Postgres, Vercel, Anthropic for AI drafting, Stripe for the connection fee,
  * Instagram via lib/social). Update it in the same PR as any new data flow.
- * The operating legal entity is still pending (docs/cerebro/negocio.md).
+ * Operating and collecting entity: brand.legalName (owner decision 2026-12-01,
+ * docs/cerebro/negocio.md).
  */
 const sections: readonly LegalSection[] = [
   {
