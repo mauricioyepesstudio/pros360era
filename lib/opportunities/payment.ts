@@ -2,7 +2,7 @@
 
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { getStripe } from "@/lib/stripe/server";
-import { APP_URL, CONNECTION_FEE_CENTS, isStripeConfigured } from "@/lib/stripe/config";
+import { APP_URL, CONNECTION_FEE_CENTS, CONNECTION_FEE_ENABLED, isStripeConfigured } from "@/lib/stripe/config";
 import { getMyRoutedOpportunitiesForProfessional } from "@/lib/opportunities/persistence";
 
 /**
@@ -22,6 +22,10 @@ import { getMyRoutedOpportunitiesForProfessional } from "@/lib/opportunities/per
 export async function createConnectionFeeCheckout(
   opportunityId: string,
 ): Promise<{ url: string } | { error: string }> {
+  // Tarifa por conexión retirada (2-dic-2026): nunca se crea este cobro.
+  if (!CONNECTION_FEE_ENABLED) {
+    return { error: "EVOLUSA ya no cobra por conexión." };
+  }
   if (!isStripeConfigured()) {
     return { error: "Los pagos todavía no están configurados. Contacta a soporte." };
   }

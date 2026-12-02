@@ -13,8 +13,8 @@ import {
   consentAndRouteOpportunity,
   createQualifiedOpportunity,
   declineOpportunity,
+  markOpportunityContacted,
 } from "@/lib/opportunities/persistence";
-import { createConnectionFeeCheckout } from "@/lib/opportunities/payment";
 import { approveApplicationProfile, approveExistingProfile, updateApplicationStatus, type ProfessionalApplicationStatus } from "@/lib/admin/persistence";
 import { updateMyProfessionalProfile } from "@/lib/professional/self-profile";
 import type { RoadmapCategory, UserProfile } from "@/data/account/types";
@@ -67,15 +67,17 @@ export async function syncOnboardingAction(
  * file's only job is to invoke the right RPC and revalidate the pages that
  * read its result — the database remains the sole authority.
  *
- * "Mark contacted" is no longer a free, direct RPC call as of the
- * connection-fee milestone (0015) — it now starts a Stripe Checkout
- * session instead. The actual ROUTED -> CONTACTED write only happens
- * inside the Stripe webhook after payment is confirmed
- * (mark_opportunity_contacted_paid); nothing in this file writes that
- * status change directly.
+ * "Mark contacted" is free again (2-dic-2026): the $25 connection fee is
+ * retired in favor of the 60-day trial + plans model. It calls 0008's
+ * mark_opportunity_contacted, which re-verifies ownership, state and expiry.
+ * Requires migration 20261202150000 (re-grant to authenticated) applied.
  */
-export async function startConnectionFeeCheckoutAction(opportunityId: string) {
-  return createConnectionFeeCheckout(opportunityId);
+export async function markOpportunityContactedAction(opportunityId: string): Promise<{ ok: true } | { error: string }> {
+  const result = await markOpportunityContacted(opportunityId);
+  if (!result.saved) return { error: "No se pudo marcar como contactado. Intenta de nuevo." };
+  revalidatePath("/panel-profesional/oportunidades");
+  revalidatePath("/conexiones");
+  return { ok: true };
 }
 
 export async function completeOpportunityAction(opportunityId: string) {
