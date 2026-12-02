@@ -34,7 +34,7 @@ const sections: readonly LegalSection[] = [
         <li>Lo que nos cuentas en el Journey y el plan: tus respuestas, tus metas y el progreso de cada paso.</li>
         <li>Si eres profesional: tu perfil, tu trayectoria, tu agenda, tu planner de publicaciones y los contactos que registras en tu CRM.</li>
         <li>Si eres profesional: tu brandbook (colores, tipografías, descripción de tu marca, reglas visuales y el nombre de quien aprueba tus piezas) y las imágenes que subas a él. Esas imágenes quedan en un enlace público para que puedas usarlas en tus publicaciones.</li>
-        <li>Si pagas una tarifa de conexión: el resultado del pago. Los datos de tu tarjeta los procesa Stripe y nunca llegan a EVOLUSA.</li>
+        <li>Si contratas un plan: el resultado del pago. Los datos de tu tarjeta los procesa Stripe y nunca llegan a EVOLUSA.</li>
         <li>Si conectas Instagram: lo que se describe en la sección siguiente.</li>
         <li>Cookies esenciales para mantener tu sesión iniciada. No usamos cookies de publicidad ni de analítica.</li>
       </ul>

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useTransition } from "react";
+import { useRouter } from "next/navigation";
 import Button from "@/components/ui/Button";
 import DeclineDialog from "@/components/opportunities/DeclineDialog";
 import { getProfessionalActions } from "@/lib/opportunities/lifecycle";
@@ -8,7 +9,7 @@ import type { DeclineReason, EffectiveOpportunityStatus } from "@/data/opportuni
 
 type ProfessionalActionsProps = {
   effectiveStatus: EffectiveOpportunityStatus;
-  onMarkContacted: () => Promise<{ url: string } | { error: string }>;
+  onMarkContacted: () => Promise<{ ok: true } | { error: string }>;
   onDecline: (reason: DeclineReason) => Promise<unknown>;
 };
 
@@ -19,14 +20,14 @@ type ProfessionalActionsProps = {
  * exists at all. This isn't a hidden UI choice; it's structurally
  * impossible to render by construction.
  *
- * "Marcar como contactado" now starts a Stripe Checkout redirect rather
- * than confirming contact directly — onMarkContacted returns a URL to
- * navigate to, or an error to show inline. The actual status change
- * happens later, server-side, once Stripe confirms payment.
+ * "Marcar como contactado" is free (2-dic-2026: the $25 connection fee was
+ * retired for the 60-day trial + plans model). The server action calls the
+ * ownership-checked RPC and the page refreshes; errors show inline.
  */
 export default function ProfessionalActions({ effectiveStatus, onMarkContacted, onDecline }: ProfessionalActionsProps) {
   const [pending, startTransition] = useTransition();
   const [error, setError] = useState<string | null>(null);
+  const router = useRouter();
   const actions = getProfessionalActions(effectiveStatus);
 
   if (actions.length === 0) return null;
@@ -39,7 +40,7 @@ export default function ProfessionalActions({ effectiveStatus, onMarkContacted, 
         setError(result.error);
         return;
       }
-      window.location.href = result.url;
+      router.refresh();
     });
   }
 

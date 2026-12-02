@@ -13,7 +13,7 @@ Plataforma "Spanish-first" de progreso para hispanohablantes en EE. UU.: un **Jo
 - **Operador/Admin**: Mauricio (owner). Entidad que opera y cobra: Real Group Entertainment LLC (decisión del owner 1-dic-2026; ver `docs/cerebro/negocio.md`).
 
 ## Stack
-Next.js 16.3 (App Router, **no es el Next que conoces**: lee `node_modules/next/dist/docs/`), React 19, TypeScript, Tailwind 4, Radix, framer-motion, react-hook-form + zod. Supabase (Auth + Postgres + RLS, migraciones en `supabase/migrations/`), Stripe (tarifa de conexión $25), `@anthropic-ai/sdk` (asistente EvolUSAia). Despliegue Vercel (proyecto `evolusa`). Puerto dev **3002**. CI (`.github/workflows/ci.yml`): lint, `tsc --noEmit`, test, build con Node 24.
+Next.js 16.3 (App Router, **no es el Next que conoces**: lee `node_modules/next/dist/docs/`), React 19, TypeScript, Tailwind 4, Radix, framer-motion, react-hook-form + zod. Supabase (Auth + Postgres + RLS, migraciones en `supabase/migrations/`), Stripe (prueba de 60 días y luego planes; la tarifa de $25 por conexión se retiró el 2-dic-2026), `@anthropic-ai/sdk` (asistente EvolUSAia). Despliegue Vercel (proyecto `evolusa`). Puerto dev **3002**. CI (`.github/workflows/ci.yml`): lint, `tsc --noEmit`, test, build con Node 24.
 
 Comandos: `npm run dev | lint | test | build`, `npx tsc --noEmit`.
 
