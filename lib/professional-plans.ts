@@ -4,8 +4,8 @@
  * 60 días y después escoge un plan. Reemplaza la tarifa de $25 por conexión,
  * que queda retirada (ver lib/stripe/config.ts).
  *
- * Los precios mensuales son la propuesta del 4-nov-2026 (PR 106) y siguen
- * en estado "propuesta" hasta que el dueño los confirme. El cobro de planes
+ * Precios mensuales confirmados por el dueño el 2-dic-2026 ("listo hagale").
+ * El cobro de planes
  * está apagado: ningún pago se crea mientras PROFESSIONAL_BILLING_ENABLED
  * sea false. Ningún plan altera ranking, elegibilidad ni identity_verified.
  */
@@ -51,20 +51,20 @@ export const PROFESSIONAL_PLANS: readonly ProfessionalPlan[] = [
     name: "Professional",
     monthlyUsd: 79,
     description: "Gestión de oportunidades y automatizaciones.",
-    features: ["Todo Starter", "CRM", "Planner y propuestas gráficas", "Automatizaciones de seguimiento"],
+    features: ["Todo Starter", "CRM", "Planner y propuestas gráficas", "Automatizaciones de seguimiento (en preparación)"],
   },
   {
     id: "business",
     name: "Business",
     monthlyUsd: 149,
-    description: "Operación completa con IA dedicada.",
-    features: ["Todo Professional", "Asistente de IA dedicado", "Flujos avanzados", "Reportes", "Integraciones disponibles"],
+    description: "Operación completa con asistente de IA para tu negocio.",
+    features: ["Todo Professional", "Asistente de IA para tu negocio (borradores que tú revisas)", "Flujos avanzados", "Reportes", "Integraciones disponibles"],
   },
 ] as const;
 
 /** Apagado hasta que el dueño confirme precios y configure Stripe Live. */
 export const PROFESSIONAL_BILLING_ENABLED = false;
-export const PROFESSIONAL_PRICING_STATUS = "propuesta" as const;
+export const PROFESSIONAL_PRICING_STATUS = "confirmado" as const;
 
 /**
  * Nunca se les cobra (regla del dueño): Miguel, Laura, Mauricio y Marie.
