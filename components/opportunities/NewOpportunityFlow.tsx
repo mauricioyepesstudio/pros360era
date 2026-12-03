@@ -27,9 +27,9 @@ type NeedOption = { id: NeedId; labelEs: string; descriptionEs: string };
  * of the matched professional through a member-owned RPC. Internal profile
  * ids and organic_match_score still never reach this Client Component.
  */
-export default function NewOpportunityFlow({ needs }: { needs: readonly NeedOption[] }) {
+export default function NewOpportunityFlow({ needs, initialNeedId = null }: { needs: readonly NeedOption[]; initialNeedId?: NeedId | null }) {
   const [phase, setPhase] = useState<OpportunityStartPhase>({ name: "form" });
-  const [needId, setNeedId] = useState<NeedId | "">(needs[0]?.id ?? "");
+  const [needId, setNeedId] = useState<NeedId | "">(initialNeedId && needs.some((need) => need.id === initialNeedId) ? initialNeedId : needs[0]?.id ?? "");
   const [city, setCity] = useState("");
   const [consultationMode, setConsultationMode] = useState<ConsultationMode>("VIRTUAL");
   const [readiness, setReadiness] = useState<IntentReadiness>("CONSIDERING");

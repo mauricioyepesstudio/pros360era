@@ -1,5 +1,6 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
+import { loginReturnPath } from "@/lib/opportunities/need-param";
 import { getSupabaseEnv } from "@/lib/supabase/env";
 
 const PROTECTED_PREFIXES = ["/dashboard", "/roadmap", "/assistant", "/profile", "/conexiones", "/panel-profesional", "/plan-credito", "/crm", "/growth-automation", "/videollamada-inicial"];
@@ -47,7 +48,7 @@ export async function proxy(request: NextRequest) {
 
   if (!user) {
     const redirectUrl = new URL("/login", request.url);
-    redirectUrl.searchParams.set("next", request.nextUrl.pathname + (request.nextUrl.pathname === "/videollamada-inicial" ? request.nextUrl.search : ""));
+    redirectUrl.searchParams.set("next", loginReturnPath(request.nextUrl.pathname, request.nextUrl.search));
     return NextResponse.redirect(redirectUrl);
   }
 
