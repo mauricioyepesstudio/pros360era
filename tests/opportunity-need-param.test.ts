@@ -20,10 +20,10 @@ test("unknown, empty or not-live needs fall back to the form default", () => {
 });
 
 test("regulated needs are never preselectable from a public link", () => {
+  const ids: readonly string[] = liveIds;
   for (const need of needs.filter((n) => n.regulated)) {
-    assert.equal(parseNeedParam(need.id, liveIds) === need.id && !need.liveInDatabase, false);
+    assert.equal(parseNeedParam(need.id, ids), null, `${need.id} is regulated`);
   }
-  assert.equal(parseNeedParam("NOTARIZE_DOCUMENT", liveIds), null);
 });
 
 test("login keeps the query only for allowlisted paths", () => {
