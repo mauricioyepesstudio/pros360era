@@ -54,6 +54,13 @@ const featured = [
   },
 ] as const;
 
+/** Business needs (non-regulated, live in the database) a visitor can request directly. */
+const businessRequests = [
+  { needId: "WEBSITE", label: "Quiero un sitio web" },
+  { needId: "BRANDING", label: "Quiero definir mi marca" },
+  { needId: "CRM_SETUP", label: "Quiero organizar mis clientes" },
+] as const;
+
 /** Public profiles and live availability are the source of truth; never invent bookings. */
 export default async function ServiciosMiamiPage() {
   const profiles = await getPublicProfessionalsBySlugs(featured.map((f) => f.slug));
@@ -134,6 +141,25 @@ export default async function ServiciosMiamiPage() {
             <p className="mt-6 max-w-3xl text-sm leading-6 text-[var(--muted)]">
               EVOLUSA no garantiza disponibilidad, resultados ni número de clientes. Los servicios de apoyo documental no sustituyen asesoría migratoria o legal de un profesional autorizado.
             </p>
+          </div>
+        </section>
+
+        <section className="mx-auto max-w-[1150px] px-5 pt-16" aria-labelledby="request-title">
+          <h2 id="request-title" className="text-3xl font-bold">¿Tienes un negocio y no sabes a quién elegir?</h2>
+          <p className="mt-4 max-w-2xl leading-7 text-[var(--muted)]">
+            Registra lo que necesitas en EVOLUSA y buscamos una opción compatible con tu ciudad y tu idioma.
+            Antes de compartir tus datos verás a quién van y decides tú. No garantiza asignación ni resultados.
+          </p>
+          <div className="mt-7 flex flex-wrap gap-3">
+            {businessRequests.map(({ needId, label }) => (
+              <Link
+                key={needId}
+                href={`/conexiones/nueva?necesidad=${needId}&utm_source=evolusa&utm_medium=organic&utm_campaign=miami-request`}
+                className="inline-flex min-h-12 items-center gap-2 rounded-full border border-[var(--brand-navy)] px-6 font-bold text-[var(--brand-navy)] hover:bg-[var(--surface-subtle)]"
+              >
+                {label} <ArrowRight size={18} aria-hidden="true" />
+              </Link>
+            ))}
           </div>
         </section>
 
