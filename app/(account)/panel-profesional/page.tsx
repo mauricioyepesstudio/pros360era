@@ -13,6 +13,8 @@ import { getMyRoutedOpportunitiesForProfessional } from "@/lib/opportunities/per
 import { getMyPreparedKit } from "@/lib/professional/prepared-kit";
 import { getMyProfessionalProfile } from "@/lib/professional/self-profile";
 import { getMyInstagramState } from "@/lib/social/connections";
+import { getMyProfessionalSubscription } from "@/lib/professional/subscription";
+import { describeTrialStatus, trialStatusCopy } from "@/lib/professional-trial-status";
 
 /**
  * Home of the professional panel (PROFESSIONAL role). Applicants who are
@@ -23,7 +25,9 @@ import { getMyInstagramState } from "@/lib/social/connections";
 export default async function ProfessionalPanelPage() {
   await requireProfessionalArea();
 
-  const [profile, opportunities, kit, instagram, business] = await Promise.all([getMyProfessionalProfile(), getMyRoutedOpportunitiesForProfessional(), getMyPreparedKit(), getMyInstagramState(), getMyProfessionalBusiness()]);
+  const [profile, opportunities, kit, instagram, business, subscription] = await Promise.all([getMyProfessionalProfile(), getMyRoutedOpportunitiesForProfessional(), getMyPreparedKit(), getMyInstagramState(), getMyProfessionalBusiness(), getMyProfessionalSubscription()]);
+  // Aviso de la prueba de 60 días (solo lectura de su propia fila; no cobra).
+  const trial = trialStatusCopy(describeTrialStatus(subscription));
   const today = professionalToday();
   const planner = await getMyProfessionalPlanner(today);
   const weeklyPending = planner.available ? pendingWeeklySuggestions(weeklyPlannerSuggestions(profile?{...profile,business:business.business}:null,today),planner.planner.posts).length : 0;
@@ -118,6 +122,14 @@ export default async function ProfessionalPanelPage() {
             </span>
             {categoryLabel ? <span className="text-sm text-[var(--muted)]">{categoryLabel}</span> : null}
           </div>
+        ) : null}
+        {profile && trial ? (
+          <p className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
+            <span className={trial.tone === "warn" ? "font-bold text-amber-700" : "font-semibold text-[var(--brand-navy)]"}>{trial.label}</span>
+            <Link href="/profesionales/planes" className="inline-flex min-h-11 items-center font-bold text-[var(--brand-navy)] underline underline-offset-4">
+              {trial.cta}
+            </Link>
+          </p>
         ) : null}
       </div>
 
