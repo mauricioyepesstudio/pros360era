@@ -10,6 +10,7 @@ import ProBenefits from "@/sections/pro/ProBenefits";
 import ProApply from "@/sections/pro/ProApply";
 import AccountRoleProvider from "@/components/layout/AccountRoleProvider";
 import { getPublicAccount } from "@/lib/account/public-account";
+import { ARM_AGENTS, ARM_NAME, ARM_PHASE_ZERO, OFFER_COPY, PLANNER_NOTE } from "@/lib/professional-offer";
 
 // Per request: header, role bar and buttons depend on who is signed in.
 export const dynamic = "force-dynamic";
@@ -93,6 +94,31 @@ export default async function ParaProfesionalesPage() {
         </section>
 
         <ProBenefits />
+        <section id="arm" aria-labelledby="arm-title" className="border-b border-[var(--border)] bg-white py-16 sm:py-20">
+          <div className="mx-auto max-w-[1200px] px-5">
+            <p className="text-[13px] font-bold uppercase tracking-[0.16em] text-[var(--brand-red-strong)]">Tu propia ARM</p>
+            <h2 id="arm-title" className="mt-3 text-3xl font-bold tracking-tight text-[var(--brand-navy)] sm:text-4xl">
+              {ARM_NAME}: una agencia dedicada a tu perfil
+            </h2>
+            <p className="mt-3 max-w-[70ch] text-lg text-[var(--muted)]">
+              Cada profesional tiene su propia ARM, con cuatro agentes dedicados que trabajan con tu marca y tus servicios. Tú revisas y autorizas antes de que algo se publique.
+            </p>
+            <p className="mt-3 max-w-[70ch] leading-relaxed text-[var(--muted)]">{ARM_PHASE_ZERO}</p>
+            <ol className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+              {ARM_AGENTS.map((agent) => (
+                <li key={agent.id} className="rounded-2xl border border-[var(--border)] p-6">
+                  <h3 className="text-xl font-bold text-[var(--brand-navy)]">{agent.name}</h3>
+                  <p className="mt-2 leading-relaxed text-[var(--muted)]">{agent.role}</p>
+                </li>
+              ))}
+            </ol>
+            <p className="mt-8 max-w-[70ch] leading-relaxed text-[var(--muted)]">{PLANNER_NOTE}</p>
+            <p className="mt-3 max-w-[70ch] text-sm leading-6 text-[var(--muted)]">{OFFER_COPY.approval}</p>
+            <p className="mt-6">
+              <Link href="/profesionales/planes" className="inline-flex min-h-11 items-center font-bold text-[var(--brand-red-strong)] underline underline-offset-4">Ver planes y el piloto de 60 días</Link>
+            </p>
+          </div>
+        </section>
         <section id="primeros-pasos" aria-labelledby="setup-title" className="scroll-mt-24 border-b border-[var(--border)] bg-white py-16 sm:py-20">
           <div className="mx-auto max-w-[1200px] px-5">
             <h2 id="setup-title" className="text-3xl font-bold tracking-tight text-[var(--brand-navy)] sm:text-4xl">
