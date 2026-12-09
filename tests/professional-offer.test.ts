@@ -18,7 +18,8 @@ test("offer states quotation pricing, founder offer and optional onboarding",()=
 });
 test("public offer copy never says verified and never shows outdated prices",()=>{
  const joined=OFFER_PUBLIC_COPY.join(" ");
- assert.ok(OFFER_COPY.approval.includes("perfil aprobado"));
+ assert.match(OFFER_COPY.approval,/perfil aprobado/i);
+ assert.match(joined,/perfil aprobado/i);
  assert.ok(!/verificad/i.test(joined));
  for(const outdated of ["$29","$79","$149","$25"])assert.ok(!joined.includes(outdated),outdated);
 });
