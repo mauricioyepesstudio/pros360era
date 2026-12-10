@@ -14,6 +14,8 @@ import { cn } from "@/lib/cn";
 import VerifiedBadge from "@/components/professional/VerifiedBadge";
 import { safeHttpUrl, safeSocialLinks } from "@/lib/professional/links";
 import { hasCareerContent } from "@/lib/professional/career";
+import { liveNeeds } from "@/data/needs/catalog";
+import { needsForProfessionalCategory, newRequestHref } from "@/lib/opportunities/need-param";
 
 export type ProfessionalWorkSample = {
   title: string;
@@ -63,6 +65,7 @@ export default function ProfessionalProfileView({
   const canRequestDirectly = capturePilotEnabled && supportsDirectInquiry(professional.slug);
   const category = getProfessionalCategory(professional.category);
   const categoryLabel = category?.label ?? "Profesional EVOLUSA";
+  const profileNeeds = needsForProfessionalCategory(professional.category, liveNeeds);
   const location = [professional.city, professional.state].filter(Boolean).join(", ");
   const languages = professional.languages.map((code) => languageLabels[code] ?? code.toUpperCase());
   const consultation = consultationCopy[professional.consultationMode];
@@ -151,16 +154,26 @@ export default function ProfessionalProfileView({
                       ? "Envía una solicitud a este profesional. Te mostraremos el destinatario exacto antes de compartir los datos."
                       : "Registra tu solicitud en EVOLUSA para buscar una opción compatible. No garantiza asignación directa a este profesional."}
                   </p>
-                  <ButtonLink
-                    href={canRequestDirectly
-                      ? `/conexiones/solicitar/${professional.slug}`
-                      : "/conexiones/nueva"}
-                    className="mt-4"
-                  >
-                    {canRequestDirectly
-                      ? "Solicitar información a este profesional"
-                      : "Solicitar servicio en EVOLUSA"}
-                  </ButtonLink>
+                  {!canRequestDirectly && profileNeeds.length > 0 ? (
+                    <div className="mt-4 flex flex-wrap gap-3">
+                      {profileNeeds.map((need) => (
+                        <ButtonLink key={need.id} href={newRequestHref(need.id)}>
+                          {need.labelEs}
+                        </ButtonLink>
+                      ))}
+                    </div>
+                  ) : (
+                    <ButtonLink
+                      href={canRequestDirectly
+                        ? `/conexiones/solicitar/${professional.slug}`
+                        : "/conexiones/nueva"}
+                      className="mt-4"
+                    >
+                      {canRequestDirectly
+                        ? "Solicitar información a este profesional"
+                        : "Solicitar servicio en EVOLUSA"}
+                    </ButtonLink>
+                  )}
                 </div>
               )}
 
