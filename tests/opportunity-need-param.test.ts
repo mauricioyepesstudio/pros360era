@@ -31,3 +31,15 @@ test("login keeps the query only for allowlisted paths", () => {
   assert.equal(loginReturnPath("/videollamada-inicial", "?t=1"), "/videollamada-inicial?t=1");
   assert.equal(loginReturnPath("/dashboard", "?x=1"), "/dashboard");
 });
+
+test("profile request buttons only offer live, non-regulated needs of the category", async () => {
+  const { needsForProfessionalCategory, newRequestHref } = await import("../lib/opportunities/need-param.ts");
+  assert.deepEqual(needsForProfessionalCategory("BUSINESS_MARKETING", needs).map((n) => n.id), ["BRANDING", "WEBSITE"]);
+  assert.deepEqual(needsForProfessionalCategory("BUSINESS_OPERATIONS", needs).map((n) => n.id), ["CRM_SETUP"]);
+  assert.deepEqual(needsForProfessionalCategory("NOTARY", needs), []);
+  assert.deepEqual(needsForProfessionalCategory(null, needs), []);
+  const href = newRequestHref("WEBSITE");
+  assert.ok(href.startsWith("/conexiones/nueva?necesidad=WEBSITE&"));
+  assert.equal(parseNeedParam(new URL(href, "https://x.test").searchParams.get("necesidad"), liveIds), "WEBSITE");
+  assert.equal(loginReturnPath("/conexiones/nueva", href.slice(href.indexOf("?"))), href);
+});

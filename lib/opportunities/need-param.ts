@@ -22,3 +22,37 @@ const KEEP_QUERY_ON_LOGIN = new Set(["/videollamada-inicial", "/conexiones/nueva
 export function loginReturnPath(pathname: string, search: string): string {
   return pathname + (KEEP_QUERY_ON_LOGIN.has(pathname) ? search : "");
 }
+
+type NeedLike = {
+  id: string;
+  labelEs: string;
+  regulated: boolean;
+  liveInDatabase: boolean;
+  possibleProfessionalCategories: readonly string[];
+};
+
+/**
+ * Live, non-regulated needs a public profile can point to for its category, so
+ * "Solicitar servicio en EVOLUSA" opens /conexiones/nueva with the need already
+ * chosen instead of an empty form. Regulated needs are never offered here.
+ */
+export function needsForProfessionalCategory<T extends NeedLike>(
+  category: string | null | undefined,
+  allNeeds: readonly T[],
+): T[] {
+  if (!category) return [];
+  return allNeeds.filter(
+    (need) => need.liveInDatabase && !need.regulated && need.possibleProfessionalCategories.includes(category),
+  );
+}
+
+/** Public link to start a request with one need preselected. */
+export function newRequestHref(needId: string, campaign = "profile-request"): string {
+  const query = new URLSearchParams({
+    [NEED_QUERY_PARAM]: needId,
+    utm_source: "evolusa",
+    utm_medium: "organic",
+    utm_campaign: campaign,
+  });
+  return `/conexiones/nueva?${query.toString()}`;
+}
