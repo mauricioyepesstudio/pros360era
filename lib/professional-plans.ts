@@ -31,6 +31,20 @@ export const TRIAL_INCLUDED_SERVICES: readonly string[] = [
   "Planner de publicaciones y reportes",
 ];
 
+/**
+ * Aviso corto de la prueba para la entrada del embudo (/aplicar-profesional).
+ * Mismo alcance que /profesionales/planes: sin tarjeta, nada se cobra sin que
+ * el profesional elija un plan, sin promesa de clientes ni ingresos.
+ */
+export const TRIAL_APPLY_NOTE = {
+  eyebrow: `Prueba completa · ${TRIAL_DURATION_DAYS} días`,
+  title: "Aplica gratis y prueba todo antes de escoger.",
+  body: `Si tu perfil se aprueba, usas durante ${TRIAL_DURATION_DAYS} días los servicios digitales disponibles para profesionales, sin tarjeta. Al terminar escoges un plan solo si lo necesitas; nada se cobra sin que lo elijas.`,
+  disclaimer: "Ningún plan cambia tu posición en EVOLUSA ni verifica tu identidad o credenciales. No garantizamos clientes ni ingresos.",
+  href: "/profesionales/planes#prueba",
+  linkLabel: "Ver la prueba y los planes",
+} as const;
+
 export const PROFESSIONAL_PLANS: readonly ProfessionalPlan[] = [
   {
     id: "trial",

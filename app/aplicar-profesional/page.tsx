@@ -8,6 +8,7 @@ import Card from "@/components/ui/Card";
 import ProfessionalApplicationForm from "@/components/professional-applications/ProfessionalApplicationForm";
 import { professionalApplicationsAcceptingSubmissions } from "@/data/professional-applications/categories";
 import { brand } from "@/config/brand";
+import { TRIAL_APPLY_NOTE, TRIAL_INCLUDED_SERVICES } from "@/lib/professional-plans";
 
 /**
  * Lo que el profesional viene a buscar, solo con herramientas que existen
@@ -102,6 +103,21 @@ export default function AplicarProfesionalPage() {
                 </div>
               ))}
             </div>
+
+            <section aria-labelledby="trial-heading" className="mt-12 border-l-2 border-[var(--brand-red)] pl-5">
+              <p className="text-xs font-bold uppercase tracking-wider text-[var(--brand-coral)]">{TRIAL_APPLY_NOTE.eyebrow}</p>
+              <h2 id="trial-heading" className="mt-2 text-xl font-bold text-[var(--brand-navy)]">{TRIAL_APPLY_NOTE.title}</h2>
+              <p className="mt-3 max-w-lg leading-7 text-[var(--muted)]">{TRIAL_APPLY_NOTE.body}</p>
+              <ul className="mt-4 space-y-2 text-sm leading-6 text-[var(--muted)]">
+                {TRIAL_INCLUDED_SERVICES.map((item) => (
+                  <li key={item}>· {item}</li>
+                ))}
+              </ul>
+              <p className="mt-4 max-w-lg text-sm leading-6 text-[var(--muted)]">{TRIAL_APPLY_NOTE.disclaimer}</p>
+              <Link href={TRIAL_APPLY_NOTE.href} className="mt-4 inline-flex min-h-11 items-center font-semibold text-[var(--brand-navy)] underline">
+                {TRIAL_APPLY_NOTE.linkLabel}
+              </Link>
+            </section>
 
             <div className="mt-10 rounded-[var(--radius-lg)] border border-[var(--border)] bg-white p-5">
               <div className="flex items-center gap-2 text-[var(--brand-coral)]">
