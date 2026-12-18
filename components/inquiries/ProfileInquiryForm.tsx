@@ -37,13 +37,13 @@ export default function ProfileInquiryForm({ slug, professionalName }: { slug:st
   if(result?.receiptId) return (
     <div role="status" className="rounded-3xl border border-emerald-200 bg-emerald-50 p-8 text-emerald-950">
       <CheckCircle2 size={34}/><h2 className="mt-4 text-2xl font-bold">Solicitud registrada</h2>
-      <p className="mt-3 leading-7">Tus datos quedaron asociados exclusivamente al perfil de {professionalName}. Se guardaron en el ARM del profesional, sin enviar correos ni mensajes automáticos.</p>
+      <p className="mt-3 leading-7">Tus datos quedaron asociados exclusivamente al perfil de {professionalName}. Se guardaron en el ARM del profesional para que la vea en su bandeja de solicitudes.</p>
       <p className="mt-3 text-xs">Referencia de solicitud: {result.receiptId}</p>
     </div>
   );
   return <form onSubmit={submit} className="grid gap-5 rounded-3xl border border-[var(--border)] bg-white p-6 shadow-sm sm:p-9">
     <div><h2 className="text-2xl font-extrabold text-[var(--brand-navy)]">Solicita información</h2>
-      <p className="mt-2 text-sm leading-6 text-[var(--muted)]">Esta solicitud se enviará únicamente al ARM de <strong>{professionalName}</strong> si completas el consentimiento. El piloto no enviará correos automáticos.</p>
+      <p className="mt-2 text-sm leading-6 text-[var(--muted)]">Esta solicitud se enviará únicamente al ARM de <strong>{professionalName}</strong> si completas el consentimiento. El profesional la verá en su bandeja de solicitudes de EVOLUSA.</p>
     </div>
     <fieldset disabled={pending || result?.retry} className="grid min-w-0 gap-5" aria-label="Datos de la solicitud">
       <div className="grid gap-5 sm:grid-cols-2">
