@@ -57,7 +57,7 @@ export default function LeadsPage() {
       <PageHeader
         eyebrow="Leads"
         title="Gestión de prospectos"
-        description="Registra prospectos y revisa tus contactos guardados."
+        description="Bandeja de solicitudes: nuevo, contactado, cita agendada y cerrado. Toca un prospecto para cambiar su estado."
       />
 
       {/* Actions & Filters */}
@@ -79,11 +79,7 @@ export default function LeadsPage() {
             className="rounded-lg border border-[var(--border)] px-3 py-2 text-sm"
           >
             <option value="all">Todos los estados</option>
-            <option value="new">Nuevo</option>
-            <option value="contacted">Contactado</option>
-            <option value="qualified">Calificado</option>
-            <option value="converted">Convertido</option>
-            <option value="lost">Perdido</option>
+            {Object.entries(leadStatusLabels).map(([value,label])=><option key={value} value={value}>{label}</option>)}
           </select>
         </div>
 
@@ -94,6 +90,11 @@ export default function LeadsPage() {
           <Plus size={18} />
           Nuevo lead
         </Link>
+      </div>
+
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-4" aria-label="Resumen de la bandeja">
+        {(["new","contacted","qualified"] as const).map(status=><button key={status} type="button" onClick={()=>{setLoading(true);setStatusFilter(status);}} className="rounded-lg border border-[var(--border)] bg-white p-4 text-left"><span className="block text-2xl font-bold text-[var(--brand-navy)]">{leads.filter(lead=>lead.status===status).length}</span><span className="text-sm font-semibold">{leadStatusLabels[status]}</span></button>)}
+        <button type="button" onClick={()=>{setLoading(true);setStatusFilter("converted");}} className="rounded-lg border border-[var(--border)] bg-white p-4 text-left"><span className="block text-2xl font-bold text-[var(--brand-navy)]">{leads.filter(lead=>["converted","lost","unqualified"].includes(lead.status)).length}</span><span className="text-sm font-semibold">Cerrado</span></button>
       </div>
 
       {/* Leads Table */}
