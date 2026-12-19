@@ -56,3 +56,12 @@ export function newRequestHref(needId: string, campaign = "profile-request"): st
   });
   return `/conexiones/nueva?${query.toString()}`;
 }
+
+/**
+ * Live, non-regulated needs a public page (directory, landing) can offer as
+ * "start a request" buttons when the visitor doesn't know which professional
+ * to pick. Regulated or not-yet-live needs are never offered.
+ */
+export function publicRequestNeeds<T extends NeedLike>(allNeeds: readonly T[]): T[] {
+  return allNeeds.filter((need) => need.liveInDatabase && !need.regulated);
+}

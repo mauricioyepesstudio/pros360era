@@ -8,6 +8,8 @@ import ButtonLink from "@/components/ui/ButtonLink";
 import ProfessionalsDirectory from "@/components/professionals/ProfessionalsDirectory";
 import { getPublicProfessionals } from "@/lib/professional/public-profile";
 import { brand } from "@/config/brand";
+import { needs } from "@/data/needs/catalog";
+import { newRequestHref, publicRequestNeeds } from "@/lib/opportunities/need-param";
 
 export const metadata: Metadata = {
   title: `Profesionales | ${brand.displayName}`,
@@ -25,6 +27,7 @@ export const metadata: Metadata = {
  */
 export default async function ProfessionalesPage() {
   const professionals = await getPublicProfessionals();
+  const requestNeeds = publicRequestNeeds(needs);
 
   return (
     <>
@@ -53,6 +56,25 @@ export default async function ProfessionalesPage() {
               <ProfessionalsDirectory professionals={professionals} />
             </div>
           )}
+
+          {requestNeeds.length > 0 ? (
+            <section className="mt-16" aria-labelledby="directory-request-title">
+              <h2 id="directory-request-title" className="text-2xl font-bold text-[var(--brand-navy)]">
+                ¿Tienes un negocio y no sabes a quién elegir?
+              </h2>
+              <p className="mt-4 max-w-2xl leading-7 text-[var(--muted)]">
+                Registra lo que necesitas en EVOLUSA y buscamos una opción compatible con tu ciudad y tu idioma.
+                Antes de compartir tus datos verás a quién van y decides tú. No garantiza asignación ni resultados.
+              </p>
+              <div className="mt-6 flex flex-wrap gap-3">
+                {requestNeeds.map((need) => (
+                  <ButtonLink key={need.id} href={newRequestHref(need.id, "directory-request")}>
+                    {need.labelEs}
+                  </ButtonLink>
+                ))}
+              </div>
+            </section>
+          ) : null}
         </Section>
       </main>
       <Footer />
