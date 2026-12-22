@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 import { PUBLIC_REQUEST_NEEDS, type PublicRequestNeedId } from "@/lib/public-requests/needs";
 
@@ -23,7 +23,10 @@ export default function PublicRequestForm({
   sourcePath: string;
   utmCampaign: string;
 }) {
-  const shownAt = useRef(Date.now());
+  const shownAt = useRef<number | null>(null);
+  useEffect(() => {
+    shownAt.current = Date.now();
+  }, []);
   const [pending, setPending] = useState(false);
   const [result, setResult] = useState<Result | null>(null);
   const [form, setForm] = useState({
@@ -50,7 +53,7 @@ export default function PublicRequestForm({
           consent: true,
           summary: form.summary || undefined,
           website: form.website || undefined,
-          elapsedMs: Math.max(0, Date.now() - shownAt.current),
+          elapsedMs: shownAt.current === null ? 0 : Math.max(0, Date.now() - shownAt.current),
           sourcePath,
           utmCampaign,
         }),
