@@ -56,3 +56,18 @@ export function newRequestHref(needId: string, campaign = "profile-request"): st
   });
   return `/conexiones/nueva?${query.toString()}`;
 }
+
+/**
+ * Live, non-regulated needs a Roadmap item may link to, in the item's order.
+ * Unknown, not-live or regulated ids are dropped, so a card never offers a
+ * request the database would reject or a regulated service.
+ */
+export function needsForRoadmapItem<T extends NeedLike>(
+  connectNeedIds: readonly string[] | undefined,
+  allNeeds: readonly T[],
+): T[] {
+  if (!connectNeedIds?.length) return [];
+  return connectNeedIds
+    .map((id) => allNeeds.find((need) => need.id === id))
+    .filter((need): need is T => Boolean(need && need.liveInDatabase && !need.regulated));
+}
