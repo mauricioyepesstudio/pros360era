@@ -24,7 +24,7 @@ export default function PreparedKitWelcome({ kit, hasPhoto }: { kit: PreparedKit
             {kit.firstName}, tu espacio profesional ya está montado.
           </h2>
           <p className="mt-3 max-w-xl leading-7 text-white/80">
-            Pasamos tu hoja de vida a tu perfil{linked.length ? `, enlazamos ${linked.join(" y ")}` : ""} y dejamos tus creativos organizados por formato. Revísalo todo: nada se publica sin tu visto bueno.
+            Pasamos tu hoja de vida a tu perfil{linked.length ? `, enlazamos ${linked.join(" y ")}` : ""}{kit.creatives.concepts.length ? " y dejamos tus creativos organizados por formato" : " y dejamos tus propuestas semanales en el planner mientras tus creativos propios están en preparación"}. Revísalo todo: nada se publica sin tu visto bueno.
           </p>
 
           <ul className="mt-6 grid gap-3 sm:grid-cols-2">
@@ -38,7 +38,7 @@ export default function PreparedKitWelcome({ kit, hasPhoto }: { kit: PreparedKit
             <li>
               <Link href="/panel-profesional/creativos" className="group flex items-center gap-3 rounded-[var(--radius-md)] bg-white/10 p-3 transition hover:bg-white/15">
                 <ImageIcon aria-hidden size={20} className="text-[var(--brand-blue-on-dark)]" />
-                <span className="flex-1 text-sm font-semibold">{kit.creatives.concepts.length} creativos listos para revisar</span>
+                <span className="flex-1 text-sm font-semibold">{kit.creatives.concepts.length ? `${kit.creatives.concepts.length} creativos listos para revisar` : "Tus creativos, en preparación"}</span>
                 <ArrowRight aria-hidden size={16} className="transition group-hover:translate-x-1" />
               </Link>
             </li>
@@ -62,6 +62,7 @@ export default function PreparedKitWelcome({ kit, hasPhoto }: { kit: PreparedKit
         </div>
 
         <div className="flex flex-col gap-5">
+          {preview.length ? (
           <div className="flex gap-3" aria-hidden>
             {preview.map((concept, index) => (
               // eslint-disable-next-line @next/next/no-img-element
@@ -76,6 +77,7 @@ export default function PreparedKitWelcome({ kit, hasPhoto }: { kit: PreparedKit
               />
             ))}
           </div>
+          ) : null}
           <div className="rounded-[var(--radius-md)] bg-white p-5 text-[var(--brand-navy)]">
             <h3 className="text-sm font-bold uppercase tracking-[0.12em] text-[var(--brand-blue)]">Para terminar</h3>
             <ol className="mt-3 list-decimal space-y-2 pl-5 text-sm leading-6">

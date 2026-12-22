@@ -38,7 +38,18 @@ export type PreparedKit = {
    * only reachable through a kit the owner approved: the profile stays
    * unapproved and unmatched until a NOTARY_COMMISSION_VERIFIED row exists.
    */
-  category: "BUSINESS_MARKETING" | "BUSINESS_OPERATIONS" | "NOTARY";
+  category: "BUSINESS_MARKETING" | "BUSINESS_OPERATIONS" | "NOTARY" | "IMMIGRATION_DOCUMENT_SUPPORT";
+  /**
+   * The professional's own assisted-attention setup shown in their panel:
+   * keyword + ready ES/EN scripts. This is prepared material, NOT a live
+   * WhatsApp inbox/automation connection.
+   */
+  system: {
+    whatsappKeyword: string;
+    whatsappScriptEs: string;
+    whatsappScriptEn: string;
+    focus: string;
+  };
   profile: {
     displayName: string;
     headline: string;
@@ -68,6 +79,12 @@ const miguelAcosta: PreparedKit = {
   // Finanzas para negocios y educación financiera: no es asesoría de inversión,
   // contabilidad ni impuestos (categorías reguladas).
   category: "BUSINESS_OPERATIONS",
+  system: {
+    whatsappKeyword: "FINANZAS",
+    whatsappScriptEs: "Hola, gracias por escribir. Soy José Miguel Acosta. Cuéntame en una frase qué quieres ordenar de tus finanzas y te propongo el siguiente paso. Sin promesas de ingresos: lo revisamos con números.",
+    whatsappScriptEn: "Hi, thanks for reaching out. I'm José Miguel Acosta. Tell me in one sentence what you'd like to get in order financially and I'll suggest the next step. No income promises — we look at the numbers.",
+    focus: "Finanzas de negocio y educación financiera, medible de solicitud a cita a cliente.",
+  },
   profile: {
     displayName: "José Miguel Acosta",
     headline: "Analista financiero · Finanzas corporativas y análisis de datos",
@@ -134,6 +151,12 @@ const marieFernandez: PreparedKit = {
   id: "marie-fernandez",
   firstName: "Marie",
   category: "NOTARY",
+  system: {
+    whatsappKeyword: "CITA",
+    whatsappScriptEs: "Hola, gracias por escribir. Soy Marie Fernandez, Notary Public en Florida. Dime qué documento necesitas notarizar y en qué ciudad estás, y te confirmo cita y precio antes de cualquier servicio. No soy abogada y no doy asesoría legal.",
+    whatsappScriptEn: "Hi, thanks for reaching out. I'm Marie Fernandez, a Florida Notary Public. Tell me which document you need notarized and your city, and I'll confirm the appointment and price before any service. I am not an attorney and I do not provide legal advice.",
+    focus: "Notary Public en Miami: tú confirmas siempre cita y precio antes de cualquier servicio.",
+  },
   profile: {
     displayName: "Marie Fernandez",
     headline: "Notary Public en Florida · Atención bilingüe, 24/7 con cita previa",
@@ -174,10 +197,131 @@ const marieFernandez: PreparedKit = {
   ],
 };
 
-const kits: Record<string, PreparedKit> = { [miguelAcosta.id]: miguelAcosta, [marieFernandez.id]: marieFernandez };
+
+/**
+ * Mauricio Yepes Lotero — marketing/branding. Creatives are the real assets
+ * already in public/professionals/kits/mauricio-yepes/ (4x5 only).
+ */
+const mauricioYepes: PreparedKit = {
+  id: "mauricio-yepes",
+  firstName: "Mauricio",
+  category: "BUSINESS_MARKETING",
+  system: {
+    whatsappKeyword: "MARCA",
+    whatsappScriptEs: "Hola, gracias por escribir. Soy Mauricio Yepes. Cuéntame qué vendes y qué quieres lograr con tu marca, y te propongo el siguiente paso concreto.",
+    whatsappScriptEn: "Hi, thanks for reaching out. I'm Mauricio Yepes. Tell me what you sell and what you want your brand to achieve, and I'll suggest a concrete next step.",
+    focus: "Marca, web y contenido con intención para negocios que quieren clientes, no solo likes.",
+  },
+  profile: {
+    displayName: "Mauricio Yepes Lotero",
+    headline: "Branding y marketing · Dirección de marca, web y contenido",
+    career: {
+      summary:
+        "Soy Mauricio Yepes Lotero. Trabajo dirección de marca, sitios web y contenido para negocios que necesitan verse profesionales y convertir visitas en conversaciones.",
+      experience: "Dirección de marca, diseño web y contenido para negocios locales y profesionales en Miami.",
+      education: "",
+      skills: "Branding, diseño web, contenido para redes, automatización comercial.\nIdiomas: español e inglés.",
+      credentials: "",
+    },
+    city: "Miami",
+    state: "FL",
+    languages: ["es", "en"],
+    consultationMode: "BOTH",
+    websiteUrl: null,
+    socialLinks: {},
+  },
+  project: null,
+  creatives: {
+    basePath: "/professionals/kits/mauricio-yepes",
+    formats: ["4x5"],
+    concepts: [
+      { id: "01-direccion-marca", title: "Dirección de marca", topic: "Marca", status: "READY_FOR_REVIEW" },
+      { id: "02-web-proposito", title: "Web con propósito", topic: "Web", status: "READY_FOR_REVIEW" },
+      { id: "03-contenido-intencion", title: "Contenido con intención", topic: "Contenido", status: "READY_FOR_REVIEW" },
+    ],
+  },
+  pendingConfirmations: [
+    "Revisa tus 3 creativos y aprueba cuáles salen en tu planner.",
+    "Conecta tu Instagram en Redes para publicar desde tu planner.",
+    "Confirma tu enlace de WhatsApp público en tu perfil para activar el contacto directo.",
+  ],
+};
+
+/**
+ * Laura · Onemigration — immigration DOCUMENT preparation/organization only,
+ * never legal advice or representation. No creative assets exist for her yet:
+ * concepts stay empty on purpose; her weekly planner proposals carry content
+ * until real pieces are produced with her.
+ */
+const lauraOnemigration: PreparedKit = {
+  id: "laura-onemigration",
+  firstName: "Laura",
+  category: "IMMIGRATION_DOCUMENT_SUPPORT",
+  system: {
+    whatsappKeyword: "DOCUMENTOS",
+    whatsappScriptEs: "Hola, gracias por escribir. Te ayudo con la preparación y organización de tus documentos. Cuéntame qué trámite estás preparando y qué documentos ya tienes. No doy asesoría legal ni representación; si tu caso necesita un abogado, te lo digo con claridad.",
+    whatsappScriptEn: "Hi, thanks for reaching out. I help with preparing and organizing your documents. Tell me which process you're preparing and which documents you already have. I do not provide legal advice or representation; if your case needs an attorney, I'll tell you clearly.",
+    focus: "Preparación y organización de documentos, con recordatorios de fechas importantes. No es asesoría legal.",
+  },
+  profile: {
+    displayName: "Laura · Onemigration",
+    headline: "Preparación y organización de documentos migratorios",
+    career: {
+      summary:
+        "Ayudo a preparar y organizar documentos para trámites migratorios, paso a paso y en español. No soy abogada: no doy asesoría legal ni representación.",
+      experience: "Preparación documental y organización de expedientes para clientes hispanohablantes.",
+      education: "",
+      skills: "Organización de documentos, checklist por trámite, recordatorios de fechas.\nIdiomas: español e inglés.",
+      credentials: "",
+    },
+    city: "Miami",
+    state: "FL",
+    languages: ["es", "en"],
+    consultationMode: "BOTH",
+    websiteUrl: null,
+    socialLinks: { instagram: "https://www.instagram.com/onemigration/" },
+  },
+  project: null,
+  creatives: {
+    basePath: "/professionals/kits/laura-onemigration",
+    formats: [],
+    concepts: [],
+  },
+  pendingConfirmations: [
+    "Confirma los servicios exactos que quieres empujar primero.",
+    "Revisa las propuestas semanales de tu planner: tus creativos propios están en preparación.",
+    "Confirma tu enlace de WhatsApp público en tu perfil para activar el contacto directo.",
+  ],
+};
+
+const kits: Record<string, PreparedKit> = { [miguelAcosta.id]: miguelAcosta, [marieFernandez.id]: marieFernandez, [mauricioYepes.id]: mauricioYepes, [lauraOnemigration.id]: lauraOnemigration };
 
 export function getPreparedKit(id: unknown): PreparedKit | null {
   return typeof id === "string" && Object.hasOwn(kits, id) ? kits[id] : null;
+}
+
+/**
+ * Exact own-profile slugs for the four founding professionals, so an existing
+ * account whose app_metadata has no prepared_kit still sees its own kit.
+ * Callers must pass the slug read server-side from the signed-in user's OWN
+ * professional_profiles row (never client input): a user cannot change their
+ * slug, so nobody can claim someone else's kit through this fallback.
+ */
+const kitIdByProfileSlug: Record<string, string> = {
+  "jose-miguel-acosta-34c676": "miguel-acosta",
+  "jose-miguel-acosta-inmigracion": "miguel-acosta",
+  "1migration-b2bfe2": "laura-onemigration",
+  "laura-onemigration-inmigracion": "laura-onemigration",
+  "marie-fernandez-efff0e": "marie-fernandez",
+  "marie-fernandez-inmigracion": "marie-fernandez",
+  "mauricio-yepes-b96cae": "mauricio-yepes",
+  "mauricio-yepes-lotero-finanzas": "mauricio-yepes",
+};
+
+export function getPreparedKitForProfileSlug(slug: unknown): PreparedKit | null {
+  if (typeof slug !== "string") return null;
+  const kitId = Object.hasOwn(kitIdByProfileSlug, slug) ? kitIdByProfileSlug[slug] : null;
+  return kitId ? getPreparedKit(kitId) : null;
 }
 
 export function creativeSrc(kit: PreparedKit, conceptId: string, format: CreativeFormat): string {
