@@ -43,3 +43,17 @@ test("profile request buttons only offer live, non-regulated needs of the catego
   assert.equal(parseNeedParam(new URL(href, "https://x.test").searchParams.get("necesidad"), liveIds), "WEBSITE");
   assert.equal(loginReturnPath("/conexiones/nueva", href.slice(href.indexOf("?"))), href);
 });
+
+test("directory request buttons only offer live, non-regulated needs", async () => {
+  const { publicRequestNeeds, newRequestHref } = await import("../lib/opportunities/need-param.ts");
+  const offered = publicRequestNeeds(needs);
+  assert.deepEqual(offered.map((n) => n.id), ["BRANDING", "WEBSITE", "CRM_SETUP"]);
+  for (const need of offered) {
+    assert.equal(need.regulated, false);
+    assert.equal(need.liveInDatabase, true);
+  }
+  assert.equal(
+    newRequestHref("WEBSITE", "directory-request"),
+    "/conexiones/nueva?necesidad=WEBSITE&utm_source=evolusa&utm_medium=organic&utm_campaign=directory-request",
+  );
+});
