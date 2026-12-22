@@ -30,7 +30,7 @@ export const adminProvisionableCategories = ["BUSINESS_MARKETING", "BUSINESS_OPE
  * still starts unapproved and opportunities stay blocked by migration 0013
  * until an operator records a NOTARY_COMMISSION_VERIFIED verification.
  */
-export type AdminProvisionableCategory = (typeof adminProvisionableCategories)[number] | "NOTARY";
+export type AdminProvisionableCategory = (typeof adminProvisionableCategories)[number] | "NOTARY" | "IMMIGRATION_DOCUMENT_SUPPORT";
 
 export type CreateProfessionalInput = {
   email: string;
@@ -71,8 +71,12 @@ export function parseCreateProfessionalInput(
   }
 
   const category = raw.category ?? preparedKit?.category ?? "BUSINESS_MARKETING";
-  const kitNotary = category === "NOTARY" && preparedKit?.category === "NOTARY";
-  if (!kitNotary && !(adminProvisionableCategories as readonly unknown[]).includes(category)) {
+  // Regulated categories (NOTARY, document support) only via an owner-approved
+  // kit for that exact person; the profile still starts unapproved.
+  const kitRegulated =
+    (category === "NOTARY" && preparedKit?.category === "NOTARY") ||
+    (category === "IMMIGRATION_DOCUMENT_SUPPORT" && preparedKit?.category === "IMMIGRATION_DOCUMENT_SUPPORT");
+  if (!kitRegulated && !(adminProvisionableCategories as readonly unknown[]).includes(category)) {
     return { ok: false, error: `Categoría no permitida: ${String(category)}` };
   }
 

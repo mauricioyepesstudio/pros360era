@@ -7,6 +7,7 @@ import Link from "next/link";
 import { ArrowRight, AtSign, Briefcase, CalendarDays, IdCard, ImageIcon, Users } from "lucide-react";
 import PageHeader from "@/components/account/PageHeader";
 import PreparedKitWelcome from "@/components/professional/PreparedKitWelcome";
+import ProfessionalSystemOverview from "@/components/professional/ProfessionalSystemOverview";
 import { getProfessionalCategory } from "@/data/professional/categories";
 import { requireProfessionalArea } from "@/lib/account/role-gate";
 import { getMyRoutedOpportunitiesForProfessional } from "@/lib/opportunities/persistence";
@@ -146,6 +147,29 @@ export default async function ProfessionalPanelPage() {
 
       <PlannerAlerts planner={planner} today={today} instagram={profile?.socialLinks.instagram} />
       {kit ? <PreparedKitWelcome kit={kit} hasPhoto={Boolean(profile?.photoUrl)} /> : null}
+
+      <ProfessionalSystemOverview
+        kit={kit}
+        input={{
+          profile: profile
+            ? {
+                slug: profile.slug,
+                isApproved: profile.isApproved,
+                isAcceptingClients: profile.isAcceptingClients,
+                bookingUrl: profile.bookingUrl,
+                whatsappUrl: profile.socialLinks.whatsapp,
+              }
+            : null,
+          kit,
+          opportunitiesTotal: opportunities.length,
+          opportunitiesWaiting: waitingForContact,
+          weeklyPending,
+          plannerAvailable: planner.available,
+          instagramActive: igActive,
+          instagramUsername: instagram.connection?.username ?? null,
+          businessComplete: Boolean(business.available && business.business),
+        }}
+      />
 
       <section aria-labelledby="herramientas">
         <h2 id="herramientas" className="mb-4 text-sm font-bold uppercase tracking-[0.12em] text-[var(--muted)]">Tus herramientas</h2>
