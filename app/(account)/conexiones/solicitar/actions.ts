@@ -2,6 +2,7 @@
 
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { pilotEnabled, profileInquiryInput, type ProfileInquiryInput } from "@/lib/inquiries/validation";
+import { notifyProfessionalOfInquiry } from "@/lib/inquiries/notification";
 
 export type InquiryResult =
   | { saved: true; receiptId: string }
@@ -10,7 +11,8 @@ export type InquiryResult =
 /**
  * Authenticated M1 pilot only. The database alone chooses the professional
  * owner and creates the CRM lead; this action never accepts owner/user ID.
- * No outbound messages or paid charges.
+ * Persists first, then optionally notifies through the configured
+ * server webhook (see lib/inquiries/notification.ts). No paid charges.
  */
 export async function submitProfileInquiryAction(input: ProfileInquiryInput): Promise<InquiryResult> {
   if (!pilotEnabled()) return { saved: false, reason: "DISABLED" };
@@ -41,7 +43,13 @@ export async function submitProfileInquiryAction(input: ProfileInquiryInput): Pr
     if (code.includes("PROFESSIONAL_UNAVAILABLE") || code.includes("MEMBER_REQUIRED")) return { saved: false, reason: "UNAVAILABLE" };
     return { saved: false, reason: "SERVER_ERROR" };
   }
-  return typeof data === "string"
-    ? { saved: true, receiptId: data }
-    : { saved: false, reason: "SERVER_ERROR" };
+  if (typeof data !== "string") return { saved: false, reason: "SERVER_ERROR" };
+  // Best-effort alert; the persisted CRM record is the source of truth and
+  // stays visible in the professional bandeja even if notification fails.
+  await notifyProfessionalOfInquiry({
+    receiptId: data,
+    professionalSlug: validated.data.slug,
+    service: validated.data.service,
+  });
+  return { saved: true, receiptId: data };
 }

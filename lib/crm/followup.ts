@@ -1,7 +1,7 @@
 import { z } from "zod";
 export const leadStatusLabels = {
-  new: "Nuevo", contacted: "Contactado", qualified: "Calificado",
-  unqualified: "No calificado", converted: "Convertido", lost: "Perdido",
+  new: "Nuevo", contacted: "Contactado", qualified: "Cita agendada",
+  unqualified: "Cerrado · no califica", converted: "Cerrado · cliente", lost: "Cerrado · sin contratar",
 } as const;
 export const leadId = z.uuid();
 export const followupInput = z.object({

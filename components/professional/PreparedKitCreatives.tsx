@@ -17,6 +17,20 @@ const creativeChecks = [
 /** Private brand-specific kit review. The kit assets are drafts, not publication approvals. */
 export default function PreparedKitCreatives({ kit }: { kit: PreparedKit }) {
   const isNotary = kit.category === "NOTARY";
+  if (kit.creatives.concepts.length === 0) {
+    return (
+      <section className="rounded-[var(--radius-lg)] border border-[var(--border)] bg-white p-6">
+        <h2 className="font-bold text-[var(--brand-navy)]">Tus creativos propios están en preparación</h2>
+        <p className="mt-2 text-sm leading-6 text-[var(--muted)]">
+          Todavía no hay piezas terminadas de tu marca, y no te mostramos plantillas de otros profesionales como si fueran tuyas.
+          Mientras tanto, tus propuestas semanales de contenido están en el planner para que las revises y apruebes.
+        </p>
+        <Link href="/panel-profesional/planner?review=weekly#propuestas" className="mt-4 inline-flex min-h-11 items-center rounded-full bg-[var(--brand-navy)] px-5 text-sm font-semibold text-white hover:opacity-90">
+          Revisar propuestas de esta semana
+        </Link>
+      </section>
+    );
+  }
   return (
     <section aria-labelledby="agency-studio-title" className="space-y-6">
       <div className="overflow-hidden rounded-3xl bg-[#111827] p-6 text-white shadow-sm sm:p-9">

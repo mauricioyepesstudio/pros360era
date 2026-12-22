@@ -35,7 +35,7 @@ export default async function ProfessionalOpportunitiesPage() {
         <div className="rounded-[var(--radius-lg)] border border-[var(--border)] bg-white p-8 text-center">
           <p className="text-lg font-bold text-[var(--brand-navy)]">No tienes nuevas oportunidades por ahora.</p>
           <p className="mx-auto mt-2 max-w-md leading-6 text-[var(--muted)]">
-            Revisa esta página periódicamente — todavía no enviamos notificaciones automáticas.
+            Las solicitudes directas de tu perfil aparecen en Clientes, en tu bandeja nuevo → contactado → cita → cerrado.
           </p>
         </div>
       ) : (

@@ -105,3 +105,73 @@ test("Marie kit follows Florida notary advertising rules (F.S. 117.05)", () => {
     }
   }
 });
+
+import { getPreparedKitForProfileSlug } from "../data/professional/prepared-kits.ts";
+
+test("existing accounts resolve their own kit by exact profile slug", () => {
+  assert.equal(getPreparedKitForProfileSlug("jose-miguel-acosta-34c676")?.id, "miguel-acosta");
+  assert.equal(getPreparedKitForProfileSlug("jose-miguel-acosta-inmigracion")?.id, "miguel-acosta");
+  assert.equal(getPreparedKitForProfileSlug("1migration-b2bfe2")?.id, "laura-onemigration");
+  assert.equal(getPreparedKitForProfileSlug("laura-onemigration-inmigracion")?.id, "laura-onemigration");
+  assert.equal(getPreparedKitForProfileSlug("marie-fernandez-efff0e")?.id, "marie-fernandez");
+  assert.equal(getPreparedKitForProfileSlug("marie-fernandez-inmigracion")?.id, "marie-fernandez");
+  assert.equal(getPreparedKitForProfileSlug("mauricio-yepes-b96cae")?.id, "mauricio-yepes");
+  assert.equal(getPreparedKitForProfileSlug("mauricio-yepes-lotero-finanzas")?.id, "mauricio-yepes");
+  // No prefix/partial claiming of someone else's kit.
+  assert.equal(getPreparedKitForProfileSlug("marie-fernandez"), null);
+  assert.equal(getPreparedKitForProfileSlug("mauricio-yepes"), null);
+  assert.equal(getPreparedKitForProfileSlug("__proto__"), null);
+  assert.equal(getPreparedKitForProfileSlug(undefined), null);
+  assert.equal(getPreparedKitForProfileSlug(42), null);
+});
+
+test("the Mauricio kit references only his real 4x5 creatives", () => {
+  const kit = getPreparedKit("mauricio-yepes");
+  assert.ok(kit);
+  assert.equal(kit.category, "BUSINESS_MARKETING");
+  assert.equal(kit.system.whatsappKeyword, "MARCA");
+  assert.deepEqual(kit.creatives.formats, ["4x5"]);
+  assert.equal(kit.creatives.concepts.length, 3);
+  for (const concept of kit.creatives.concepts) {
+    assert.ok(existsSync(new URL(`../public${creativeSrc(kit, concept.id, "4x5")}`, import.meta.url)), concept.id);
+  }
+});
+
+test("the Laura kit invents no creatives and never offers legal advice", () => {
+  const kit = getPreparedKit("laura-onemigration");
+  assert.ok(kit);
+  assert.equal(kit.category, "IMMIGRATION_DOCUMENT_SUPPORT");
+  assert.equal(kit.system.whatsappKeyword, "DOCUMENTOS");
+  assert.deepEqual(kit.creatives.concepts, []);
+  assert.deepEqual(kit.creatives.formats, []);
+  const text = JSON.stringify(kit).toLowerCase();
+  assert.ok(text.includes("no doy asesoría legal"));
+  assert.ok(!text.includes("verificad"));
+});
+
+test("document support is rejected without the owner-approved kit", () => {
+  assert.equal(parseCreateProfessionalInput({ email: "a@example.com", password: "x", fullName: "X", category: "IMMIGRATION_DOCUMENT_SUPPORT" }).ok, false);
+  const parsed = parseCreateProfessionalInput({ email: "a@example.com", password: "temporal-123", preparedKit: "laura-onemigration" });
+  assert.ok(parsed.ok);
+  assert.equal(parsed.input.category, "IMMIGRATION_DOCUMENT_SUPPORT");
+  assert.ok(!("is_approved" in buildProfessionalProfileInsert(parsed.input, userId)));
+});
+
+test("every kit carries its WhatsApp keyword and ES/EN scripts", () => {
+  const expected: Record<string, string> = {
+    "miguel-acosta": "FINANZAS",
+    "laura-onemigration": "DOCUMENTOS",
+    "marie-fernandez": "CITA",
+    "mauricio-yepes": "MARCA",
+  };
+  for (const [id, keyword] of Object.entries(expected)) {
+    const kit = getPreparedKit(id);
+    assert.ok(kit, id);
+    assert.equal(kit.system.whatsappKeyword, keyword);
+    assert.ok(kit.system.whatsappScriptEs.length > 40);
+    assert.ok(kit.system.whatsappScriptEn.length > 40);
+    assert.ok(!JSON.stringify(kit).toLowerCase().includes("verificad"), id);
+  }
+  assert.match(getPreparedKit("miguel-acosta")!.system.whatsappScriptEs, /Sin promesas de ingresos/);
+  assert.match(getPreparedKit("marie-fernandez")!.system.whatsappScriptEs, /confirmo cita y precio/);
+});
