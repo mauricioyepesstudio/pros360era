@@ -6,7 +6,6 @@ import HomeRoleBar from "@/sections/home/HomeRoleBar";
 import HeroArtboard from "@/sections/home/HeroArtboard";
 import TrustStrip from "@/sections/home/TrustStrip";
 import StageJourney from "@/sections/home/StageJourney";
-import ThreeSteps from "@/sections/home/ThreeSteps";
 import ExplainerVideo from "@/sections/home/ExplainerVideos";
 import UserBenefits from "@/sections/home/UserBenefits";
 import ProBand from "@/sections/home/ProBand";
@@ -40,10 +39,9 @@ export default async function Home() {
         <HomeRoleBar />
         <HeroArtboard showProLink={side === null} />
         <TrustStrip />
-        <UserBenefits />
         <ExplainerVideo kind="usuario" />
         <StageJourney />
-        <ThreeSteps />
+        <UserBenefits />
         {side === null && <ProBand />}
       </main>
 
