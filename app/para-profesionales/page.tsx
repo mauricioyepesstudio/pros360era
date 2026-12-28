@@ -21,7 +21,7 @@ export const metadata: Metadata = {
 
 /**
  * The professional home (owner, 13-nov): only what a profesional gets.
- * Hero, one card per benefit, the profesional video and how to apply. The
+ * Hero, the profesional video, what you receive, how to start, an example and join (apply), mirroring the usuario order. The
  * usuario journey (6 etapas) and the usuario video live on the usuario home,
  * not here. No promised number of clients; "perfil aprobado", never
  * "verificado".
@@ -92,6 +92,7 @@ export default async function ParaProfesionalesPage() {
           </div>
         </section>
 
+        <ExplainerVideo kind="profesional" />
         <ProBenefits />
         <section id="primeros-pasos" aria-labelledby="setup-title" className="scroll-mt-24 border-b border-[var(--border)] bg-white py-16 sm:py-20">
           <div className="mx-auto max-w-[1200px] px-5">
@@ -139,7 +140,6 @@ export default async function ParaProfesionalesPage() {
             </ol>
           </div>
         </section>
-        <ExplainerVideo kind="profesional" />
         <ProApply />
       </main>
       <Footer />

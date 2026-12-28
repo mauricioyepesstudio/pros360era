@@ -10,16 +10,16 @@ const videos = {
     heading: "Mira cómo funciona tu camino",
     title: "Tu camino en Estados Unidos, paso a paso",
     body: "Las 6 etapas de EVOLUSA y cómo conectas con un profesional de perfil aprobado cuando lo necesitas.",
-    accent: "var(--role-member)",
-    eyebrowColor: "text-[var(--brand-blue-on-dark)]",
+    accent: "#ffffff",
+    eyebrowColor: "text-white/85",
   },
   profesional: {
     eyebrow: "En video",
     heading: "Mira tu panel profesional por dentro",
     title: "Tu negocio, con un sistema detrás",
     body: "Tu perfil aprobado, tu planner de publicaciones y los prospectos de tus redes en un solo panel.",
-    accent: "var(--brand-red)",
-    eyebrowColor: "text-[#ff7a87]",
+    accent: "#ffffff",
+    eyebrowColor: "text-white/85",
   },
 } as const;
 
@@ -28,7 +28,7 @@ export type ExplainerVideoKind = keyof typeof videos;
 export default function ExplainerVideo({ kind }: { kind: ExplainerVideoKind }) {
   const v = videos[kind];
   return (
-    <section id="video" aria-labelledby={`video-title-${kind}`} data-video={kind} className="scroll-mt-24 bg-[var(--brand-navy)] py-20 text-white sm:py-24">
+    <section id="video" aria-labelledby={`video-title-${kind}`} data-video={kind} className="scroll-mt-24 bg-[var(--brand-red-strong)] py-20 text-white sm:py-24">
       <div className="mx-auto max-w-[1200px] px-5">
         <p className={`flex items-center gap-3 text-[13px] font-bold uppercase tracking-[0.16em] ${v.eyebrowColor}`}>
           <span aria-hidden className="h-[3px] w-7 rounded-full bg-current" />{v.eyebrow}
