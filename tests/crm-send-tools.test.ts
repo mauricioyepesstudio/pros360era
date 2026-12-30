@@ -21,3 +21,10 @@ test("WhatsApp usa el número de EE. UU. con código de país", () => {
   assert.match(whatsappUrl("(305) 555-1234", "hola"), /^https:\/\/wa\.me\/13055551234\?text=hola$/);
   assert.match(whatsappUrl(null, "hola"), /^https:\/\/wa\.me\/\?text=hola$/);
 });
+
+test("la coma decimal no multiplica el monto por cien", () => {
+  for (const [value, expected] of [["49,25", 49.25], ["150.50", 150.5], ["1,200", 1200], ["1,200.10", 1200.1], ["1.200,10", 1200.1], ["1.500", 1500], ["$ 75", 75]] as const) {
+    assert.equal(parseAmount(value), expected, value);
+  }
+  for (const value of ["1,2,3", "12,3456", "1.2.3"]) assert.equal(parseAmount(value), null, value);
+});

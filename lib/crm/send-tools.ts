@@ -2,7 +2,11 @@
 export interface EstimateItem { concept: string; amount: string }
 
 export function parseAmount(value: string): number | null {
-  const clean = value.replace(/[$,\s]/g, "");
+  let clean = value.replace(/[$\s]/g, "");
+  // Coma o punto con 1-2 cifras al final son decimales; en grupos de 3 son miles.
+  if (/^\d{1,3}(\.\d{3})+(,\d{1,2})?$/.test(clean)) clean = clean.replace(/\./g, "").replace(",", ".");
+  else if (/^\d{1,3}(,\d{3})+(\.\d{1,2})?$/.test(clean)) clean = clean.replace(/,/g, "");
+  else clean = clean.replace(/^(\d+),(\d{1,2})$/, "$1.$2");
   if (!/^\d+(\.\d{1,2})?$/.test(clean)) return null;
   const amount = Number(clean);
   return amount > 0 && amount <= 1_000_000 ? amount : null;
