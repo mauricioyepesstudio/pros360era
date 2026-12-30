@@ -2,6 +2,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { leadNextAction, appendActionOnce } from "@/lib/crm/next-action";
+import LeadSendTools from "@/components/crm/LeadSendTools";
 import PageHeader from "@/components/account/PageHeader";
 import { followupInput, leadStatusLabels } from "@/lib/crm/followup";
 
@@ -86,5 +87,6 @@ export default function LeadFollowup({ id }: { id: string }) {
       <p className="text-sm text-[var(--muted)]">Último guardado: {new Date(lead.updated_at).toLocaleString("es-US")}. No incluyas datos sensibles.</p>
       <button disabled={saving} className="min-h-11 rounded-lg bg-[var(--brand-blue)] px-5 font-bold text-white disabled:opacity-50">{saving ? "Guardando…" : "Guardar seguimiento"}</button>
     </form>}
+    {lead && lead.id === id && <LeadSendTools key={lead.id} name={lead.name} phone={lead.phone} />}
   </div>;
 }
