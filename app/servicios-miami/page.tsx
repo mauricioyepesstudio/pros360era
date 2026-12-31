@@ -4,6 +4,7 @@ import { ArrowRight, BriefcaseBusiness, FileText, Landmark, Stamp } from "lucide
 import SiteHeader from "@/components/layout/SiteHeader";
 import Footer from "@/sections/home/Footer";
 import { getPublicProfessionalsBySlugs } from "@/lib/professional/public-profile";
+import PublicRequestForm from "@/components/inquiries/PublicRequestForm";
 
 export const metadata: Metadata = {
   title: "Servicios profesionales en Miami | EVOLUSA",
@@ -52,13 +53,6 @@ const featured = [
     description: "Diseño, identidad de marca, presencia web y marketing para empresas.",
     icon: BriefcaseBusiness,
   },
-] as const;
-
-/** Business needs (non-regulated, live in the database) a visitor can request directly. */
-const businessRequests = [
-  { needId: "WEBSITE", label: "Quiero un sitio web" },
-  { needId: "BRANDING", label: "Quiero definir mi marca" },
-  { needId: "CRM_SETUP", label: "Quiero organizar mis clientes" },
 ] as const;
 
 /** Public profiles and live availability are the source of truth; never invent bookings. */
@@ -147,19 +141,11 @@ export default async function ServiciosMiamiPage() {
         <section className="mx-auto max-w-[1150px] px-5 pt-16" aria-labelledby="request-title">
           <h2 id="request-title" className="text-3xl font-bold">¿Tienes un negocio y no sabes a quién elegir?</h2>
           <p className="mt-4 max-w-2xl leading-7 text-[var(--muted)]">
-            Registra lo que necesitas en EVOLUSA y buscamos una opción compatible con tu ciudad y tu idioma.
-            Antes de compartir tus datos verás a quién van y decides tú. No garantiza asignación ni resultados.
+            Dinos qué necesitas y EVOLUSA le pasa tu solicitud a un profesional compatible, sin que tengas que crear cuenta.
+            Solo se comparte con un profesional y solo si lo autorizas. No garantiza asignación ni resultados.
           </p>
-          <div className="mt-7 flex flex-wrap gap-3">
-            {businessRequests.map(({ needId, label }) => (
-              <Link
-                key={needId}
-                href={`/conexiones/nueva?necesidad=${needId}&utm_source=evolusa&utm_medium=organic&utm_campaign=miami-request`}
-                className="inline-flex min-h-12 items-center gap-2 rounded-full border border-[var(--brand-navy)] px-6 font-bold text-[var(--brand-navy)] hover:bg-[var(--surface-subtle)]"
-              >
-                {label} <ArrowRight size={18} aria-hidden="true" />
-              </Link>
-            ))}
+          <div className="mt-8">
+            <PublicRequestForm sourcePath="/servicios-miami" utmCampaign="miami-request" />
           </div>
         </section>
 
