@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { brand } from "@/config/brand";
+import { miamiNeedLandings } from "@/data/landings/miami-needs";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = brand.website;
@@ -14,5 +15,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${base}/para-profesionales`, changeFrequency: "monthly", priority: 0.7 },
     { url: `${base}/guias/abrir-negocio-florida`, changeFrequency: "monthly", priority: 0.7 },
     { url: `${base}/guias/aparecer-en-google`, changeFrequency: "monthly", priority: 0.7 },
+    ...miamiNeedLandings.map((landing) => ({
+      url: `${base}/servicios-miami/${landing.slug}`,
+      changeFrequency: "monthly" as const,
+      priority: 0.7,
+    })),
   ];
 }
